@@ -33,5 +33,6 @@
 !test/feedvalidator
 !test/feedsec/**/*.html
 !test/feedsec/**/*.xml
+!.codecov.yml
 # ...even if they are in subdirectories
 !*/
