@@ -617,7 +617,7 @@ components:
               x-omitzero: true
               x-oapi-codegen-extra-tags:
                 xml: "link,omitempty"
-                validate: "required_without=Description,url"
+                validate: "omitempty,url"
             atom_link:
               $ref: "#/components/schemas/AtomLink"
             description:
