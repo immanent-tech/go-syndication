@@ -1,2 +1,4 @@
 ignore:
   - "**/*.gen.go"
+  - "schema"
+  - "test"
