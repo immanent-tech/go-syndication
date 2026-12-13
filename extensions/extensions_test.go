@@ -19,11 +19,22 @@ func TestNamespaceRewriter_Token(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name: "slash namespace",
+			name: "slash namespace (http)",
 			dec: extensions.NamespaceRewriter{
 				Dec: xml.NewDecoder(
 					strings.NewReader(
 						`<comments xmlns="http://purl.org/rss/1.0/modules/slash/">4</comments>`,
+					),
+				),
+			},
+			want: "slash-comments",
+		},
+		{
+			name: "slash namespace (https)",
+			dec: extensions.NamespaceRewriter{
+				Dec: xml.NewDecoder(
+					strings.NewReader(
+						`<comments xmlns="https://purl.org/rss/1.0/modules/slash/">4</comments>`,
 					),
 				),
 			},

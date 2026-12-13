@@ -5,6 +5,7 @@ package extensions
 
 import (
 	"encoding/xml"
+	"strings"
 
 	"github.com/immanent-tech/go-syndication/sanitization"
 )
@@ -12,18 +13,19 @@ import (
 // WellKnownNamespaces is a convenience registry of namespace URIs commonly seen in RSS feeds. It's just a lookup table
 // that can be used to lookup commonly used namespaces. It does not reflect all known namespaces and can be overridden.
 var WellKnownNamespaces = map[string]string{
-	"rdf":     "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
-	"content": "http://purl.org/rss/1.0/modules/content/",
-	"media":   "http://search.yahoo.com/mrss/",
-	"atom":    "http://www.w3.org/2005/Atom",
-	"dc":      "http://purl.org/dc/elements/1.1/",
-	"slash":   "http://purl.org/rss/1.0/modules/slash/",
-	"syn":     "http://purl.org/rss/1.0/modules/syndication/",
-	"itunes":  "http://www.itunes.com/dtds/podcast-1.0.dtd",
-	"georss":  "http://www.georss.org/georss",
-	"geo":     "http://www.w3.org/2003/01/geo/wgs84_pos#",
-	"wfw":     "http://wellformedweb.org/CommentAPI/",
-	"link":    "http://purl.org/rss/1.0/modules/link/",
+	"rdf":     "www.w3.org/1999/02/22-rdf-syntax-ns#",
+	"content": "purl.org/rss/1.0/modules/content/",
+	"media":   "search.yahoo.com/mrss/",
+	"atom":    "www.w3.org/2005/Atom",
+	"dc":      "purl.org/dc/elements/1.1/",
+	"slash":   "purl.org/rss/1.0/modules/slash/",
+	"syn":     "purl.org/rss/1.0/modules/syndication/",
+	"itunes":  "www.itunes.com/dtds/podcast-1.0.dtd",
+	"georss":  "www.georss.org/georss",
+	"geo":     "www.w3.org/2003/01/geo/wgs84_pos#",
+	"wfw":     "wellformedweb.org/CommentAPI/",
+	"link":    "purl.org/rss/1.0/modules/link/",
+	"source":  "source.scripting.com/",
 }
 
 // NewNamespace builds a Namespace. NewNamespace("content") looks up the canonical URI from the well-known registry
@@ -47,16 +49,17 @@ func (r *NamespaceRewriter) Token() (xml.Token, error) {
 	if err != nil {
 		return tok, err
 	}
+
 	switch t := tok.(type) {
 	case xml.StartElement:
-		if t.Name.Space == WellKnownNamespaces["slash"] {
+		if strings.HasSuffix(t.Name.Space, WellKnownNamespaces["slash"]) {
 			t.Name = xml.Name{Local: "slash-" + t.Name.Local}
-			return t, nil
+			return xml.CopyToken(t), nil
 		}
 	case xml.EndElement:
-		if t.Name.Space == WellKnownNamespaces["slash"] {
+		if strings.HasSuffix(t.Name.Space, WellKnownNamespaces["slash"]) {
 			t.Name = xml.Name{Local: "slash-" + t.Name.Local}
-			return t, nil
+			return xml.CopyToken(t), nil
 		}
 	}
 	return xml.CopyToken(tok), nil
