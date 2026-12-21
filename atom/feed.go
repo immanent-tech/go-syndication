@@ -443,7 +443,9 @@ func (f *Feed) AutoDeclareNamespaces() {
 
 	next := 0
 	for uri := range slices.Values(uris) {
-		prefix, ok := reverse[uri]
+		match := strings.ReplaceAll(uri, "http://", "")
+		match = strings.ReplaceAll(match, "https://", "")
+		prefix, ok := reverse[match]
 		if !ok {
 			for {
 				candidate := fmt.Sprintf("ext%d", next)
